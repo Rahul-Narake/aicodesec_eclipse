@@ -4,6 +4,9 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import org.json.JSONObject;
+
+
 
 public class OpenAIClient implements AIClient {
 
@@ -18,17 +21,23 @@ public class OpenAIClient implements AIClient {
 
         HttpClient client = HttpClient.newHttpClient();
 
-        String prompt = 
-            "Analyze this Java code for security vulnerabilities:\n\n" +
+        String prompt =
+            "Analyze this Java code for security vulnerabilities.\n\n" +
             code +
-            "\n\nReturn a clear vulnerability report.";
+            "\n\nGive a clear and structured vulnerability report.";
 
+        // Valid request body for OpenAI Responses API
         String jsonBody = """
         {
           "model": "gpt-4o-mini",
-          "input": "%s"
+          "input": [
+            {
+              "role": "user",
+              "content": "%s"
+            }
+          ]
         }
-        """.formatted(prompt.replace("\"", "'"));
+        """.formatted(prompt.replace("\"", "\\\""));
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.openai.com/v1/responses"))
@@ -40,27 +49,46 @@ public class OpenAIClient implements AIClient {
         HttpResponse<String> response =
                 client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        return response.body();
+        if (response.statusCode() == 401) {
+            throw new Exception("Invalid or expired OpenAI API Key");
+        }
+
+        JSONObject json = new JSONObject(response.body());
+
+        // Extract final text output
+        return json.optString("output_text", "No output text returned.");
     }
 
-    /**
-     * Lightweight API key validation:
-     * Calls /models endpoint - cheap and fast.
-     */
+
     @Override
     public void validate() throws Exception {
+
         HttpClient client = HttpClient.newHttpClient();
 
+        // cheap validation: 1-token response
+        String jsonBody = """
+        {
+          "model": "gpt-4o-mini",
+          "input": "test"
+        }
+        """;
+
         HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create("https://api.openai.com/v1/models"))
+            .uri(URI.create("https://api.openai.com/v1/responses"))
+            .header("Content-Type", "application/json")
             .header("Authorization", "Bearer " + apiKey)
+            .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
             .build();
 
         HttpResponse<String> response =
                 client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        if (response.statusCode() != 200) {
+        if (response.statusCode() == 401) {
             throw new Exception("Invalid or expired OpenAI API Key");
+        }
+
+        if (response.statusCode() < 200 || response.statusCode() > 299) {
+            throw new Exception("OpenAI validation failed: " + response.body());
         }
     }
 }

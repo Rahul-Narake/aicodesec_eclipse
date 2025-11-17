@@ -96,7 +96,7 @@ public class RunWithAICodeSecHandler extends AbstractHandler {
         // Step 3 — Run AI security scan
         String result;
         try {
-        	 System.out.println("checking velnurabilities in code"+code);
+        	System.out.println("checking velnurabilities in code"+code);
             result = client.analyze(code);
         } catch (Exception ex) {
             MessageDialog.openError(shell, "AI Error", 
