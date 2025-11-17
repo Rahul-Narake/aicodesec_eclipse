@@ -10,9 +10,15 @@ public class Activator extends AbstractUIPlugin {
 
     // Shared instance
     private static Activator plugin;
+    
+    public Activator() {
+        System.out.println("Activator Constructor CALLED");
+    }
 
+  
     @Override
     public void start(BundleContext context) throws Exception {
+    	 System.out.println("Activator STARTED");
         super.start(context);
         plugin = this;
     }

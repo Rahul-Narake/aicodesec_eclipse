@@ -13,4 +13,11 @@ public class GeminiClient implements AIClient {
         // TODO Gemini API
         return "Gemini AI: Analysis done!";
     }
+
+	@Override
+	public void validate() throws Exception {
+		// TODO Auto-generated method stub
+		
+	}
+    
 }

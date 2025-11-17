@@ -12,4 +12,12 @@ public class OllamaClient implements AIClient {
     public String analyze(String code) {
         return "Ollama Local Model Response";
     }
+
+	@Override
+	public void validate() throws Exception {
+		// TODO Auto-generated method stub
+		
+	}
+    
+   
 }

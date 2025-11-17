@@ -21,6 +21,10 @@
          commandId="com.aicodesec.commands.runWithAI"
          class="com.aicodesec.handlers.RunWithAICodeSecHandler" />
    </extension>
+   
+   <extension
+      point="org.eclipse.ui.startup">
+</extension>
 
    <!-- 4. Menu + Toolbar -->
    <extension point="org.eclipse.ui.menus">
