@@ -1,0 +1,55 @@
+### Eclipse Core ###
+.classpath
+.project
+.settings/
+
+### PDE / Plugin Development ###
+bin/
+target/
+build/
+*.jar
+*.zip
+*.log
+
+# OSGi bundle metadata (generated)
+OSGI-INF/
+plugin.properties.generated
+
+### Java ###
+*.class
+*.iml
+*.ipr
+*.iws
+
+### Gradle (if used in future) ###
+.gradle/
+build/
+
+### Maven (if used) ###
+dependency-reduced-pom.xml
+.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+
+### VSCode (if someone opens project there) ###
+.vscode/
+
+### OS System Files ###
+.DS_Store
+Thumbs.db
+
+### Backup / Temp ###
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# AI/Secrets (just in case)
+*.env
+.env.local
+.env.*.local
+secret.txt
+
+### Eclipse Runtime Workspace (if checked out inside workspace) ###
+.config/
+.metadata/
+recommenders/

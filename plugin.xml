@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <!-- 1. Command Category -->
+   <extension point="org.eclipse.ui.commands">
+      <category
+         id="com.aicodesec.commands.category"
+         name="AI CodeSec Commands" />
+
+      <!-- 2. Command -->
+      <command
+         id="com.aicodesec.commands.runWithAI"
+         name="Run with AI CodeSec"
+         categoryId="com.aicodesec.commands.category" />
+   </extension>
+
+   <!-- 3. Single Correct Handler -->
+   <extension point="org.eclipse.ui.handlers">
+      <handler
+         commandId="com.aicodesec.commands.runWithAI"
+         class="com.aicodesec.handlers.RunWithAICodeSecHandler" />
+   </extension>
+
+   <!-- 4. Menu + Toolbar -->
+   <extension point="org.eclipse.ui.menus">
+
+      <!-- Add to Main Menu -->
+      <menuContribution locationURI="menu:org.eclipse.ui.main.menu?after=additions">
+         <menu
+            id="com.aicodesec.menu"
+            label="AI CodeSec">
+            <command
+               id="com.aicodesec.menu.runAI"
+               commandId="com.aicodesec.commands.runWithAI"
+               label="Run with AI CodeSec" />
+         </menu>
+      </menuContribution>
+
+      <!-- Add to Toolbar -->
+      <menuContribution locationURI="toolbar:org.eclipse.ui.main.toolbar?after=additions">
+         <command
+            id="com.aicodesec.toolbar.runAI"
+            commandId="com.aicodesec.commands.runWithAI"
+            icon="icons/run.png"
+            tooltip="Run with AI CodeSec"
+            style="push" />
+      </menuContribution>
+
+      <!-- Add to Right-Click (Context Menu) -->
+      <menuContribution locationURI="popup:org.eclipse.ui.popup.any?after=additions">
+         <command
+            id="com.aicodesec.popup.runAI"
+            commandId="com.aicodesec.commands.runWithAI"
+            label="Run with AI CodeSec"
+            style="push" />
+      </menuContribution>
+
+   </extension>
+
+</plugin>
